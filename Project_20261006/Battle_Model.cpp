@@ -9,7 +9,7 @@ void BattleModel::PlayerEnter()
 	//	プレイヤーの生成
 	for (int i = 0; i < 4; ++i)
 	{
-		player[i] = std::make_unique<Player>(PlayerFactory::CreatePlayer(i + 1));
+		player[i].reset(PlayerFactory::CreatePlayer(i + 1));
 		playerBassATK[i] = player[i]->Data.ATK;
 		playerBassDEF[i] = player[i]->Data.DEF;
 	}
@@ -21,13 +21,13 @@ void BattleModel::EnemyEnter()
 	for (int i = 0; i < 3; ++i)
 	{
 		enemyAlive[i] = true;
-		enemy[i] = std::make_unique<Enemy>(EnemyFactory::CreateEnemy(i + 1));
+		enemy[i].reset(EnemyFactory::CreateEnemy(i + 1));
 		std::cout << enemy[i]->Data.Name << "が現れた！\n";
 	}
 }
 
 //	キー入力処理
-int InputKey()
+int BattleModel::InputKey()
 {
 	const int command = ReadValidKey("123");
 	return command;
